@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBC Sky Lounge | To Be Continued, HSR Layout</title>
+<style>
+  :root { --gold: #C9A84C; --dark: #080808; --card: #111; --mid: #1a1a1a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', sans-serif; background: var(--dark); color: #f0f0f0; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 5%; background: rgba(8,8,8,0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #1e1e1e; backdrop-filter: blur(10px); }
+  .logo { font-size: 1.3rem; font-weight: 300; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+  nav a { color: #999; text-decoration: none; margin-left: 2rem; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+  nav a:hover { color: var(--gold); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 4rem 5%;
+    background: radial-gradient(ellipse at center bottom, #1a1200 0%, var(--dark) 65%); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23ffffff08'/%3E%3C/svg%3E") repeat; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  h1 { font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 200; letter-spacing: 8px; text-transform: uppercase; line-height: 1.1; margin-bottom: 1rem; }
+  h1 span { color: var(--gold); font-weight: 600; }
+  .hero-tagline { font-size: 1.1rem; color: #888; font-weight: 300; letter-spacing: 2px; margin-bottom: 2rem; max-width: 500px; }
+  .stars { color: var(--gold); font-size: 1.3rem; margin-bottom: 0.4rem; letter-spacing: 3px; }
+  .rating-text { color: #666; font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 3rem; text-transform: uppercase; }
+  .btn { display: inline-block; background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 1rem 3rem; letter-spacing: 3px; font-size: 0.85rem; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+  .btn:hover { background: var(--gold); color: var(--dark); }
+  .btn-fill { background: var(--gold); color: var(--dark); margin-left: 1rem; }
+  .btn-fill:hover { background: #e8c55a; color: var(--dark); }
+  section { padding: 6rem 5%; }
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 0.8rem; }
+  .section-title { font-size: 2.5rem; font-weight: 200; letter-spacing: 4px; text-transform: uppercase; text-align: center; margin-bottom: 0.5rem; }
+  .section-sub { color: #666; text-align: center; font-size: 0.9rem; margin-bottom: 4rem; letter-spacing: 1px; }
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 1rem auto 3rem; }
+  .experience-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1px; background: #1a1a1a; }
+  .exp-item { background: var(--dark); padding: 3rem 2rem; text-align: center; transition: background 0.3s; }
+  .exp-item:hover { background: #0d0d0d; }
+  .exp-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+  .exp-item h3 { font-size: 1rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 400; color: var(--gold); margin-bottom: 0.8rem; }
+  .exp-item p { color: #666; font-size: 0.9rem; line-height: 1.7; }
+  .lounge-section { background: var(--mid); }
+  .lounge-inner { max-width: 800px; margin: 0 auto; text-align: center; }
+  .lounge-inner p { color: #888; line-height: 1.9; font-size: 1rem; margin-bottom: 1.5rem; }
+  .stats { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; margin: 3rem 0; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 2.5rem; font-weight: 200; color: var(--gold); }
+  .stat-label { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: #666; margin-top: 0.3rem; }
+  .reserve-section { text-align: center; }
+  .reserve-section h2 { font-size: 2rem; font-weight: 200; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem; }
+  .reserve-section p { color: #666; margin-bottom: 2.5rem; letter-spacing: 1px; font-size: 0.9rem; }
+  .contact-grid { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid #1e1e1e; }
+  .contact-item { text-align: center; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .contact-value { color: #ccc; font-weight: 300; }
+  footer { background: #000; text-align: center; padding: 2rem; color: #333; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid #111; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">TBC Sky Lounge</div>
+  <div>
+    <a href="#experience">Experience</a>
+    <a href="#lounge">The Lounge</a>
+    <a href="#reserve">Reserve</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">✦ HSR Layout, Bangalore ✦</div>
+  <h1>To Be<br><span>Continued</span></h1>
+  <div class="hero-tagline">Bangalore's Premier Sky Lounge Experience</div>
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <div class="rating-text">4.3 Stars · 14,000+ Reviews · Bangalore's Most Reviewed Venue</div>
+  <div>
+    <a href="#reserve" class="btn btn-fill">Reserve a Table</a>
+    <a href="#experience" class="btn">Explore</a>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-eyebrow">What We Offer</div>
+  <div class="section-title">The <span style="color:var(--gold)">Experience</span></div>
+  <div class="divider"></div>
+  <div class="experience-grid">
+    <div class="exp-item">
+      <span class="exp-icon">🍸</span>
+      <h3>Craft Cocktails</h3>
+      <p>Signature drinks crafted by expert mixologists. Each cocktail tells a story — let yours be unforgettable.</p>
+    </div>
+    <div class="exp-item">
+      <span class="exp-icon">🌃</span>
+      <h3>Skyline Views</h3>
+      <p>Unobstructed views of the Bangalore skyline from our open-air rooftop. The city like you've never seen it.</p>
+    </div>
+    <div class="exp-item">
+      <span class="exp-icon">🎵</span>
+      <h3>Live Music</h3>
+      <p>Curated live performances and DJ nights. The soundtrack to your perfect evening.</p>
+    </div>
+    <div class="exp-item">
+      <span class="exp-icon">🍽️</span>
+      <h3>Premium Bites</h3>
+      <p>An elevated bar food menu designed to complement your drinks — from signature starters to indulgent mains.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lounge" class="lounge-section">
+  <div class="section-eyebrow">About TBC</div>
+  <div class="section-title">The Sky <span style="color:var(--gold)">Lounge</span></div>
+  <div class="divider"></div>
+  <div class="lounge-inner">
+    <p>To Be Continued is more than a bar — it's an experience that keeps you coming back. Perched above HSR Layout, TBC offers Bangalore's most sought-after sky lounge setting: open air, premium service, and an atmosphere that feels like the city's best-kept secret.</p>
+    <p>With over 14,000 Google reviews, TBC has earned its place as one of Bangalore's most beloved venues. Come for the cocktails, stay for the view, and let the night write itself.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">4.3★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">14K+</div><div class="stat-label">Reviews</div></div>
+      <div class="stat"><div class="stat-num">#1</div><div class="stat-label">Most Reviewed in HSR</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve" class="reserve-section">
+  <div class="section-eyebrow">Get In Touch</div>
+  <h2>Reserve <span style="color:var(--gold)">A Table</span></h2>
+  <div class="divider"></div>
+  <p>Private bookings, corporate events, birthday celebrations — TBC does it all.</p>
+  <a href="tel:+917259540555" class="btn btn-fill">📞 Call to Reserve</a>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-label">Location</div>
+      <div class="contact-value">HSR Layout, Bangalore</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Phone</div>
+      <div class="contact-value">+91 72595 40555</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Hours</div>
+      <div class="contact-value">12 PM – 1 AM</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 To Be Continued Sky Lounge · HSR Layout, Bangalore · The Night Is Still Young</footer>
+</body>
+</html>
